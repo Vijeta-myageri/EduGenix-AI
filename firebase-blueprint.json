@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "HOD/Admin",
+      "description": "Authorized department heads or administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email" },
+        "department": { "type": "string" },
+        "role": { "type": "string", "enum": ["HOD", "SUPER_ADMIN"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE", "PENDING"] },
+        "profileImageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "department", "role", "status", "createdAt"]
+    },
+    "FacultyRequest": {
+      "title": "Faculty Registration Request",
+      "description": "Pending requests from faculty to join the portal.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email" },
+        "department": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "rejectionReason": { "type": "string", "maxLength": 500 },
+        "designation": { "type": "string" },
+        "requestDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "department", "status"]
+    },
+    "Faculty": {
+      "title": "Faculty",
+      "description": "Approved faculty members with employment lifecycle status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "department": { "type": "string" },
+        "designation": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE", "RESIGNED", "TRANSFERRED", "PENDING", "REJECTED"] },
+        "subjects": { "type": "array", "description": "Assigned subjects list" }
+      },
+      "required": ["uid", "fullName", "email", "department", "status"]
+    },
+    "Student": {
+      "title": "Student",
+      "type": "object",
+      "properties": {
+        "slNo": { "type": "string" },
+        "usn": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "department": { "type": "string" },
+        "semester": { "type": "integer" },
+        "section": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "status": { "type": "string", "enum": ["ENROLLED", "INACTIVE", "GRADUATED", "DROPPED"] },
+        "authUid": { "type": "string" },
+        "authProvisioned": { "type": "boolean" },
+        "mustChangePassword": { "type": "boolean" }
+      },
+      "required": ["usn", "fullName", "email", "department", "semester", "status"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 20 },
+        "name": { "type": "string", "maxLength": 200 },
+        "department": { "type": "string" },
+        "semester": { "type": "integer" },
+        "assignedFacultyUid": { "type": "string" },
+        "assignedFacultyName": { "type": "string" }
+      },
+      "required": ["code", "name", "department", "semester"]
+    },
+    "Syllabus": {
+      "title": "Syllabus",
+      "type": "object",
+      "properties": {
+        "subjectCode": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "department": { "type": "string" },
+        "facultyUid": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" }
+      },
+      "required": ["subjectCode", "subjectName", "facultyUid", "fileUrl"]
+    },
+    "PreviousQuestionPaper": {
+      "title": "Previous Question Paper",
+      "type": "object",
+      "properties": {
+        "subjectCode": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "facultyUid": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "fileUrl": { "type": "string" }
+      },
+      "required": ["subjectCode", "facultyUid", "fileUrl"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "type": "object",
+      "properties": {
+        "subjectCode": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "facultyUid": { "type": "string" },
+        "title": { "type": "string" },
+        "instructions": { "type": "string" },
+        "dueDate": { "type": "string" }
+      },
+      "required": ["subjectCode", "facultyUid", "title"]
+    },
+    "SubjectNote": {
+      "title": "Subject Note",
+      "type": "object",
+      "properties": {
+        "subjectCode": { "type": "string" },
+        "facultyUid": { "type": "string" },
+        "title": { "type": "string" },
+        "fileUrl": { "type": "string" }
+      },
+      "required": ["subjectCode", "facultyUid", "title", "fileUrl"]
+    },
+    "QuestionPaper": {
+      "title": "Generated Question Paper",
+      "type": "object",
+      "properties": {
+        "subjectCode": { "type": "string" },
+        "facultyUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["SAVED", "PENDING_HOD_APPROVAL", "APPROVED", "REJECTED"] },
+        "examType": { "type": "string" },
+        "maxMarks": { "type": "integer" }
+      },
+      "required": ["subjectCode", "facultyUid", "status"]
+    },
+    "QuestionBankItem": {
+      "title": "Question Bank Item",
+      "type": "object",
+      "properties": {
+        "subjectCode": { "type": "string" },
+        "facultyUid": { "type": "string" },
+        "questionText": { "type": "string" },
+        "marks": { "type": "integer" }
+      },
+      "required": ["subjectCode", "facultyUid", "questionText"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "isRead": { "type": "boolean" }
+      },
+      "required": ["recipientUid", "title", "message", "isRead"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["actorUid", "action"]
+    },
+    "StudentStudyPlan": {
+      "title": "Student Study Plan Task",
+      "description": "Personal study planner session owned by an authenticated student.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "description": "Firebase Auth UID of the owning student" },
+        "studentUsn": { "type": "string", "maxLength": 30 },
+        "studentEmail": { "type": "string", "format": "email" },
+        "department": { "type": "string", "maxLength": 100 },
+        "semester": { "type": "integer" },
+        "subjectCode": { "type": "string", "maxLength": 30 },
+        "subjectName": { "type": "string", "maxLength": 200 },
+        "unitNumber": { "type": "integer" },
+        "unitTitle": { "type": "string", "maxLength": 250 },
+        "topic": { "type": "string", "maxLength": 500 },
+        "studyDate": { "type": "string", "maxLength": 15 },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "durationMinutes": { "type": "integer" },
+        "studyGoal": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED"] },
+        "source": { "type": "string", "enum": ["MANUAL", "AI_SUGGESTED"] }
+      },
+      "required": [
+        "studentUid",
+        "studentUsn",
+        "subjectCode",
+        "subjectName",
+        "unitNumber",
+        "topic",
+        "studyDate",
+        "startTime",
+        "endTime",
+        "durationMinutes",
+        "studyGoal",
+        "status"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": { "schema": "Admin", "description": "HOD and Super Admin credentials." },
+    "/faculty_requests/{requestId}": { "schema": "FacultyRequest", "description": "Faculty registration requests." },
+    "/faculty/{facultyId}": { "schema": "Faculty", "description": "Approved faculty profiles." },
+    "/students/{studentId}": { "schema": "Student", "description": "Enrolled student records." },
+    "/subjects/{subjectId}": { "schema": "Subject", "description": "Subjects curriculum catalog." },
+    "/syllabi/{syllabusId}": { "schema": "Syllabus", "description": "Uploaded course syllabi." },
+    "/previous_question_papers/{paperId}": { "schema": "PreviousQuestionPaper", "description": "Previous question papers." },
+    "/assignments/{assignmentId}": { "schema": "Assignment", "description": "Published assignments." },
+    "/subject_notes/{noteId}": { "schema": "SubjectNote", "description": "Uploaded study notes." },
+    "/question_papers/{paperId}": { "schema": "QuestionPaper", "description": "Saved and approved question papers." },
+    "/question_bank/{questionId}": { "schema": "QuestionBankItem", "description": "Department question bank repository." },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "Notifications." },
+    "/audit_logs/{logId}": { "schema": "AuditLog", "description": "Audit trail." },
+    "/student_study_plans/{planId}": { "schema": "StudentStudyPlan", "description": "Student-owned study planner sessions." }
+  }
+}

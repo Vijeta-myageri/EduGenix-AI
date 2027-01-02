@@ -1,0 +1,6 @@
+{
+  "name": "EduGenix AI - BEC Bagalkot",
+  "description": "Institutional Academic Management Portal for Basaveshwar Engineering College, Bagalkot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
